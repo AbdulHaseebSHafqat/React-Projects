@@ -1,0 +1,16 @@
+.message {
+    color: red;
+}
+.green {
+    color: green;
+}
+.red {
+    color: red;
+}
+#myHeading {
+    font-size: 40px;
+}
+
+#myButton {
+    background-color: yellow;
+}
