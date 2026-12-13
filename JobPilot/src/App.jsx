@@ -44,17 +44,25 @@
 // export default App;
 
 
-import AuthLayout from "./components/AuthLayout";
+// import AuthLayout from "./components/AuthLayout";
+
+// function App() {
+//   return (
+//     <AuthLayout
+//       title="Welcome Back"
+//       subtitle="Enter your details to access your account"
+//     >
+//       <p>Login form will come here.</p>
+//     </AuthLayout>
+//   );
+// }
+
+// export default App;
+
+import Login from "./pages/auth/login";
 
 function App() {
-  return (
-    <AuthLayout
-      title="Welcome Back"
-      subtitle="Enter your details to access your account"
-    >
-      <p>Login form will come here.</p>
-    </AuthLayout>
-  );
+  return <Login />;
 }
 
 export default App;
