@@ -3,13 +3,15 @@ import { useState } from "react";
 import AuthLayout from "../../components/AuthLayout";
 import AuthInput from "../../components/AuthInput";
 import AuthButton from "../../components/AuthButton";
-
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 function Login() {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
-
+  const { login } = useAuth();
+  const navigate = useNavigate();
   const [rememberMe, setRememberMe] = useState(false);
 
   function handleChange(e) {
@@ -21,13 +23,28 @@ function Login() {
     });
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
+ function handleSubmit(e) {
+  e.preventDefault();
 
-    console.log(formData);
-    console.log("Remember Me:", rememberMe);
+  const savedUser = localStorage.getItem("jobpilot-user");
+
+  if (!savedUser) {
+    alert("Account not found! Please sign up first.");
+    return;
   }
 
+  const existingUser = JSON.parse(savedUser);
+
+  if (existingUser.email !== formData.email) {
+    alert("Email does not match!");
+    return;
+  }
+
+  login(existingUser);
+
+  alert("Login successful!");
+  navigate("/dashboard");
+}
   return (
     <AuthLayout
       title="Welcome Back"

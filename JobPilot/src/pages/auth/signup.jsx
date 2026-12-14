@@ -1,4 +1,5 @@
 
+import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AuthLayout from "../../components/AuthLayout";
@@ -12,6 +13,8 @@ function Signup() {
     password: "",
     confirmPassword: "",
   });
+
+  const { signup } = useAuth();
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -30,7 +33,12 @@ function Signup() {
       return;
     }
 
-    console.log(formData);
+    signup({
+      fullName: formData.fullName,
+      email: formData.email,
+    });
+
+    alert("Account created successfully!");
   }
 
   return (
@@ -39,7 +47,6 @@ function Signup() {
       subtitle="Join JobPilot and start your job search journey"
     >
       <form className="auth-form" onSubmit={handleSubmit}>
-
         <AuthInput
           label="Full Name"
           type="text"
@@ -77,7 +84,6 @@ function Signup() {
         />
 
         <AuthButton type="submit">Create Account</AuthButton>
-
       </form>
 
       <div className="auth-footer">

@@ -7,7 +7,7 @@
 //       <h1>Welcome to JobPilot</h1>
 //       <p>Your AI-Powered Job Search Assistant</p>
 //       <Authlogo/>
-      
+
 //     </div>
 //   );
 // }
@@ -75,20 +75,30 @@
 
 // export default App;
 
-import {BrowserRouter , Routes, Route, Navigate} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/auth/login";
 import Signup from "./pages/auth/signup";
 import ForgotPassword from "./pages/auth/ForgotPassword";
-function App(){
-  return(
+import ProtectedRoute from "./components/ProtectedRoute";
+import Dashboard from "./pages/Dashborad";
+function App() {
+  return (
     <div>
       <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/login" />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup/>}/>
-        <Route path="/forgot-password" element={<ForgotPassword/>} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Navigate to="/login" />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
       </BrowserRouter>
     </div>
   )
