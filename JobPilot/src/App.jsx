@@ -59,10 +59,38 @@
 
 // export default App;
 
+// import Login from "./pages/auth/login";
+
+// function App() {
+//   return <Login />;
+// }
+
+// export default App;
+
+// import Signup from "./pages/auth/signup";
+
+// function App() {
+//   return <Signup />;
+// }
+
+// export default App;
+
+import {BrowserRouter , Routes, Route, Navigate} from "react-router-dom";
 import Login from "./pages/auth/login";
-
-function App() {
-  return <Login />;
+import Signup from "./pages/auth/signup";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+function App(){
+  return(
+    <div>
+      <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup/>}/>
+        <Route path="/forgot-password" element={<ForgotPassword/>} />
+      </Routes>
+      </BrowserRouter>
+    </div>
+  )
 }
-
-export default App;
+export default App
