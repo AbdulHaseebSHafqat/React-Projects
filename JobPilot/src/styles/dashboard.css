@@ -791,3 +791,35 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Empty Jobs State */
+
+.no-jobs-found {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 50px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.no-jobs-found svg {
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.no-jobs-found h3 {
+  color: #172554;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.no-jobs-found p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.save-job-btn.saved {
+  color: #2563eb;
+  background: #eff6ff;
+}

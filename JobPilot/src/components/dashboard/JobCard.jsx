@@ -5,17 +5,39 @@ import {
   Bookmark,
 } from "lucide-react";
 
+import { useSavedJobs } from "../../context/SavedJobsContext";
+
 function JobCard({ job }) {
+  const { savedJobs, saveJob, removeJob } = useSavedJobs();
+
+  const isSaved = savedJobs.some(
+    (savedJob) => savedJob.id === job.id
+  );
+
+  function handleSaveJob() {
+    if (isSaved) {
+      removeJob(job.id);
+    } else {
+      saveJob(job);
+    }
+  }
+
   return (
     <div className="job-card">
-
       <div className="job-card-top">
         <div className="job-card-icon">
           <BriefcaseBusiness size={22} />
         </div>
 
-        <button className="save-job-btn">
-          <Bookmark size={20} />
+        <button
+          className={`save-job-btn ${isSaved ? "saved" : ""}`}
+          onClick={handleSaveJob}
+          title={isSaved ? "Remove saved job" : "Save job"}
+        >
+          <Bookmark
+            size={20}
+            fill={isSaved ? "currentColor" : "none"}
+          />
         </button>
       </div>
 
@@ -47,7 +69,6 @@ function JobCard({ job }) {
           Apply Now
         </button>
       </div>
-
     </div>
   );
 }
