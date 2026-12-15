@@ -81,6 +81,9 @@ import Signup from "./pages/auth/signup";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Dashboard from "./pages/Dashborad";
+import Sidebar from "./components/dashboard/Sidebar";
+import FindJobs from "./pages/FindJobs";
+
 function App() {
   return (
     <div>
@@ -98,7 +101,22 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/Sidebar"
+            element={
+                    <Sidebar/>
+ }
+          />
+          <Route
+  path="/find-jobs"
+  element={
+    <ProtectedRoute>
+      <FindJobs />
+    </ProtectedRoute>
+  }
+/>
         </Routes>
+        
       </BrowserRouter>
     </div>
   )
