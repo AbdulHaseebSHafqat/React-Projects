@@ -8,12 +8,15 @@ import "./styles/global.css";
 
 import { AuthProvider } from "./context/AuthContext";
 import { SavedJobsProvider } from "./context/SavedJobsContext";
+import { ApplicationsProvider } from "./context/ApplicationsContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <AuthProvider>
       <SavedJobsProvider>
-        <App />
+        <ApplicationsProvider>
+          <App />
+        </ApplicationsProvider>
       </SavedJobsProvider>
     </AuthProvider>
   </StrictMode>

@@ -1,4 +1,6 @@
+
 import "../../styles/dashboard.css";
+
 import {
   LayoutDashboard,
   Search,
@@ -11,24 +13,32 @@ import {
   LogOut,
 } from "lucide-react";
 
-import { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const menuItems = [
-  { name: "Dashboard", icon: LayoutDashboard },
-  { name: "Find Jobs", icon: Search },
-  { name: "My Applications", icon: BriefcaseBusiness },
-  { name: "Saved Jobs", icon: Bookmark },
-  { name: "Resume & Profile", icon: FileUser },
-  { name: "AI Assistant", icon: Bot },
-  { name: "Analytics", icon: ChartNoAxesColumnIncreasing },
-  { name: "Settings", icon: Settings },
+  { name: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  { name: "Find Jobs", icon: Search, path: "/find-jobs" },
+  { name: "My Applications", icon: BriefcaseBusiness, path: "/applications" },
+  { name: "Saved Jobs", icon: Bookmark, path: "/saved-jobs" },
+  { name: "Resume & Profile", icon: FileUser, path: "/resume-profile" },
+  { name: "AI Assistant", icon: Bot, path: "/ai-assistant" },
+  { name: "Analytics", icon: ChartNoAxesColumnIncreasing, path: "/analytics" },
+  { name: "Settings", icon: Settings, path: "/settings" },
 ];
 
 function Sidebar() {
-  const [activeItem, setActiveItem] = useState("Dashboard");
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+
+  function handleLogout() {
+    logout();
+    navigate("/login");
+  }
 
   return (
     <aside className="sidebar">
+
       {/* Logo */}
       <div className="sidebar-logo">
         <BriefcaseBusiness size={26} />
@@ -41,27 +51,31 @@ function Sidebar() {
           const Icon = item.icon;
 
           return (
-            <div
-              className={`sidebar-item ${
-                activeItem === item.name ? "active" : ""
-              }`}
+            <NavLink
+              to={item.path}
+              className={({ isActive }) =>
+                `sidebar-item ${isActive ? "active" : ""}`
+              }
               key={item.name}
-              onClick={() => setActiveItem(item.name)}
             >
               <Icon size={20} />
               <span>{item.name}</span>
-            </div>
+            </NavLink>
           );
         })}
       </nav>
 
       {/* Logout */}
       <div className="sidebar-footer">
-        <button className="sidebar-item logout-btn">
+        <button
+          className="sidebar-item logout-btn"
+          onClick={handleLogout}
+        >
           <LogOut size={20} />
           <span>Logout</span>
         </button>
       </div>
+
     </aside>
   );
 }

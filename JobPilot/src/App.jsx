@@ -84,6 +84,7 @@ import Dashboard from "./pages/Dashborad";
 import Sidebar from "./components/dashboard/Sidebar";
 import FindJobs from "./pages/FindJobs";
 import SavedJobs from "./pages/SavedJobs";
+import MyApplications from "./pages/MyApplications";
 function App() {
   return (
     <div>
@@ -114,12 +115,21 @@ function App() {
       <FindJobs />
     </ProtectedRoute>
   }
+
 />
 <Route
   path="/saved-jobs"
   element={
     <ProtectedRoute>
       <SavedJobs />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/applications"
+  element={
+    <ProtectedRoute>
+      <MyApplications />
     </ProtectedRoute>
   }
 />
