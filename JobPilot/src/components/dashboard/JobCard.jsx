@@ -6,14 +6,26 @@ import {
 } from "lucide-react";
 
 import { useSavedJobs } from "../../context/SavedJobsContext";
+import { useApplications } from "../../context/ApplicationsContext";
 
 function JobCard({ job }) {
+  // Saved Jobs Context
   const { savedJobs, saveJob, removeJob } = useSavedJobs();
 
+  // Applications Context
+  const { applications, applyForJob } = useApplications();
+
+  // Check if job is already saved
   const isSaved = savedJobs.some(
     (savedJob) => savedJob.id === job.id
   );
 
+  // Check if job is already applied
+  const isApplied = applications.some(
+    (application) => application.jobId === job.id
+  );
+
+  // Save / Unsave Job
   function handleSaveJob() {
     if (isSaved) {
       removeJob(job.id);
@@ -22,13 +34,27 @@ function JobCard({ job }) {
     }
   }
 
+  // Apply for Job
+  function handleApply() {
+    if (isApplied) {
+      alert("You have already applied for this job.");
+      return;
+    }
+
+    applyForJob(job);
+
+    alert("Application submitted successfully!");
+  }
+
   return (
     <div className="job-card">
+
       <div className="job-card-top">
         <div className="job-card-icon">
           <BriefcaseBusiness size={22} />
         </div>
 
+        {/* Save Job Button */}
         <button
           className={`save-job-btn ${isSaved ? "saved" : ""}`}
           onClick={handleSaveJob}
@@ -65,10 +91,16 @@ function JobCard({ job }) {
           {job.match} Match
         </span>
 
-        <button className="apply-job-btn">
-          Apply Now
+        {/* Apply Job Button */}
+        <button
+          className="apply-job-btn"
+          onClick={handleApply}
+          disabled={isApplied}
+        >
+          {isApplied ? "Applied" : "Apply Now"}
         </button>
       </div>
+
     </div>
   );
 }

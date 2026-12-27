@@ -7,9 +7,11 @@ import {
 } from "lucide-react";
 
 import DashboardLayout from "../components/dashboard/DashboardLayout";
-import applications from "../data/applications";
+import { useApplications } from "../context/ApplicationsContext";
 
 function MyApplications() {
+  const { applications } = useApplications();
+
   return (
     <DashboardLayout>
       <div className="find-jobs-page">
@@ -71,9 +73,12 @@ function MyApplications() {
           ) : (
             <div className="no-jobs-found">
               <Search size={40} />
+
               <h3>No Applications Yet</h3>
+
               <p>
-                Your job applications will appear here.
+                You haven't applied for any jobs yet.
+                Explore Find Jobs and apply for opportunities.
               </p>
             </div>
           )}

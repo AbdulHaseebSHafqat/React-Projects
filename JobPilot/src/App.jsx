@@ -85,6 +85,10 @@ import Sidebar from "./components/dashboard/Sidebar";
 import FindJobs from "./pages/FindJobs";
 import SavedJobs from "./pages/SavedJobs";
 import MyApplications from "./pages/MyApplications";
+import ResumeProfile from "./pages/ResumeProfile";
+import Settings from "./pages/Settings";
+import AIAssistant from "./pages/AIAssistant";
+import Analytics from "./pages/Analytics";
 function App() {
   return (
     <div>
@@ -130,6 +134,38 @@ function App() {
   element={
     <ProtectedRoute>
       <MyApplications />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/resume-profile"
+  element={
+    <ProtectedRoute>
+      <ResumeProfile />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/settings"
+  element={
+    <ProtectedRoute>
+      <Settings />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/ai-assistant"
+  element={
+    <ProtectedRoute>
+      <AIAssistant />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/analytics"
+  element={
+    <ProtectedRoute>
+      <Analytics />
     </ProtectedRoute>
   }
 />
