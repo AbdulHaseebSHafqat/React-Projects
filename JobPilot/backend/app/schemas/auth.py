@@ -7,3 +7,7 @@ class SignupRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8)
     confirmPassword: str
+
+class LoginRequest(BaseModel):
+    email : EmailStr
+    password: str = Field(min_length=8)
